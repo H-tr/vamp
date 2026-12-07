@@ -675,6 +675,17 @@ namespace vamp
             return unpack::and_(apply<all_true>(apply<S::template mask<0>>(d()->data)));
         }
 
+        [[nodiscard]] inline constexpr auto bitmask() const noexcept -> unsigned int
+        {
+            static_assert(num_scalars <= 32, "bitmask() requires at most 32 lanes");
+            unsigned int result = 0U;
+            for (std::size_t i = 0; i < num_vectors; ++i)
+            {
+                result |= S::template mask<0>(d()->data[i]) << (i * S::VectorWidth);
+            }
+            return result;
+        }
+
         inline static constexpr auto zero_vector() -> D
         {
             return D(apply<S::template zero_vector<0>, DataT>());

@@ -7,6 +7,9 @@
 #include <optional>
 #include <vamp/collision/shapes.hh>
 #include <vamp/collision/capt.hh>
+#include <vamp/collision/mvt.hh>
+#include <vamp/collision/flat_mvt.hh>
+#include <vamp/collision/voxel_grid.hh>
 #include <vamp/collision/attachments.hh>
 
 namespace vamp::collision
@@ -21,8 +24,13 @@ namespace vamp::collision
         std::vector<Cuboid<DataT>> cuboids;
         std::vector<Cuboid<DataT>> z_aligned_cuboids;
         std::vector<HeightField<DataT>> heightfields;
+        std::vector<DistanceGrid<DataT>> distance_grids;
         std::vector<ConvexPolytope<DataT>> polytopes;
         std::vector<CAPT> pointclouds;
+        std::vector<MVT> mvts;
+        std::vector<MutableMVT> mutable_mvts;
+        std::vector<FlatMVT> flat_mvts;
+        std::vector<VoxelGrid> voxel_grids;
         std::optional<Attachment<DataT>> attachments;
 
         Environment() = default;
@@ -36,8 +44,13 @@ namespace vamp::collision
           , cuboids(other.cuboids.begin(), other.cuboids.end())
           , z_aligned_cuboids(other.z_aligned_cuboids.begin(), other.z_aligned_cuboids.end())
           , heightfields(other.heightfields.begin(), other.heightfields.end())
+          , distance_grids(other.distance_grids.begin(), other.distance_grids.end())
           , polytopes(other.polytopes.begin(), other.polytopes.end())
           , pointclouds(other.pointclouds.begin(), other.pointclouds.end())
+          , mvts(other.mvts.begin(), other.mvts.end())
+          , mutable_mvts(other.mutable_mvts.begin(), other.mutable_mvts.end())
+          , flat_mvts(other.flat_mvts.begin(), other.flat_mvts.end())
+          , voxel_grids(other.voxel_grids.begin(), other.voxel_grids.end())
           , attachments(other.template clone_attachments<DataT>())
         {
         }

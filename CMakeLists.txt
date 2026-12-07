@@ -144,6 +144,9 @@ endif()
 if(VAMP_BUILD_CPP_DEMO)
   add_executable(vamp_rrtc_example scripts/cpp/rrtc_example.cc)
   target_link_libraries(vamp_rrtc_example PRIVATE vamp_cpp)
+
+  add_executable(vamp_spatial_benchmark scripts/cpp/benchmark_spatial_envs.cc)
+  target_link_libraries(vamp_spatial_benchmark PRIVATE vamp_cpp)
   
   # Disable strict warnings for demos to maintain compatibility
   if(CMAKE_CXX_COMPILER_ID MATCHES "Clang")

@@ -628,6 +628,14 @@ namespace vamp::collision
 
         // log-base-2 of the number of points in this tree.
         uint8_t nlog2;
+
+        [[nodiscard]] inline auto memory_used() const noexcept -> std::size_t
+        {
+            return sizeof(*this) + tests.size() * sizeof(float) + aff_starts.size() * sizeof(uint32_t) +
+                   (affordances[0].size() + affordances[1].size() + affordances[2].size()) *
+                       sizeof(FVectorT) +
+                   aabbs.size() * sizeof(Volume);
+        }
     };  // namespace vamp::collision
 
 }  // namespace vamp::collision

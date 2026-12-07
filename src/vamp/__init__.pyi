@@ -11,6 +11,12 @@ from numpy.typing import NDArray
 
 from vamp._core import Cuboid as Cuboid
 from vamp._core import Cylinder as Cylinder
+from vamp._core import DistanceGrid as DistanceGrid
+from vamp._core import MVT as MVT
+from vamp._core import MutableMVT as MutableMVT
+from vamp._core import FlatMVT as FlatMVT
+from vamp._core import VoxelGrid as VoxelGrid
+from vamp._core import filter_pointcloud_centervox as filter_pointcloud_centervox
 from vamp._core import Environment as Environment
 from vamp._core import PRMNeighborParams as PRMNeighborParams
 from vamp._core import PRMSettings as PRMSettings

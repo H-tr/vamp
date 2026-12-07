@@ -11,6 +11,12 @@ __all__ = [
     "Cuboid",
     "Cylinder",
     "ConvexPolytope",
+    "DistanceGrid",
+    "MVT",
+    "MutableMVT",
+    "FlatMVT",
+    "VoxelGrid",
+    "filter_pointcloud_centervox",
     "RRTCSettings",
     "PRMSettings",
     "PRMNeighborParams",
@@ -35,6 +41,12 @@ from ._core import Sphere as Sphere
 from ._core import Cuboid as Cuboid
 from ._core import Cylinder as Cylinder
 from ._core import ConvexPolytope as ConvexPolytope
+from ._core import DistanceGrid as DistanceGrid
+from ._core import MVT as MVT
+from ._core import MutableMVT as MutableMVT
+from ._core import FlatMVT as FlatMVT
+from ._core import VoxelGrid as VoxelGrid
+from ._core import filter_pointcloud_centervox as filter_pointcloud_centervox
 from ._core import Attachment as Attachment
 from ._core import Environment as Environment
 from ._core import PRMNeighborParams as PRMNeighborParams
